@@ -1,0 +1,105 @@
+.risks {
+    background: var(--bg-secondary);
+}
+
+.risks__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+}
+
+.risks__card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: var(--space-2xl) var(--space-xl);
+    text-align: center;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+.risks__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-slow);
+}
+
+.risks__card:hover::before {
+    transform: scaleX(1);
+}
+
+.risks__card:hover {
+    border-color: var(--border-color);
+    transform: translateY(-6px);
+}
+
+.risks__icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-lg);
+    color: var(--accent);
+    position: relative;
+}
+
+.risks__icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--border-color);
+    transform: rotate(45deg);
+    transition: all var(--transition-base);
+}
+
+.risks__card:hover .risks__icon::before {
+    border-color: var(--accent);
+    background: rgba(0, 212, 170, 0.08);
+}
+
+.risks__card h3 {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: var(--space-sm);
+}
+
+.risks__card p {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+}
+
+.risks__mitigation-label {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-sm);
+    display: block;
+}
+
+.risks__mitigation {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .risks__cards {
+        grid-template-columns: 1fr;
+    }
+}
